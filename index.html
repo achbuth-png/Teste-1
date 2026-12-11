@@ -247,7 +247,7 @@ dialog::backdrop{background:#0008}
 .tn.half .fr-rule{right:100px}.tn.half .fr-tag{display:block}
 .tn.sobre h1{font-size:60px}
 .tn.cli h1{font-size:104px}
-.tn.sec.cov{background:#161517}
+.tn.sec.cov{background:var(--s)}
 .tn.sec.cov .ph{left:620px;top:0;width:980px;height:900px;inset:auto;right:0;bottom:0}
 .tn.sec.cov .shade{display:none}
 .tn.sec.cov h1{right:auto;width:480px;font-size:72px;color:var(--ts)}
@@ -256,10 +256,10 @@ dialog::backdrop{background:#0008}
 .tn.brf ul{border-top-color:var(--a)}
 .tn.obg h1{font-size:120px}
 .tn.obg .cts{border-top-color:var(--a)}
-.tn.ft{background:#161517}
+.tn.ft{background:var(--s)}
 .tn.ft .ph{inset:44px}
 .tn.ft .tl{left:76px;top:72px}.tn.ft .tr{right:76px;top:72px}.tn.ft .br{right:76px;bottom:72px}.tn.ft .bl{left:76px;bottom:72px}
-.tn.ft .cap{left:76px;bottom:72px;background:#161517;color:#f3efe9}
+.tn.ft .cap{left:76px;bottom:72px;background:var(--s);color:var(--ts)}
 #temaSel{width:auto;min-height:44px}
 </style>
 </head>
@@ -267,7 +267,7 @@ dialog::backdrop{background:#0008}
 <header>
   <button class="brandchip" id="goHome" title="Minhas apresentações"><i id="chipLogo"></i><span id="chipName">Slides da loja</span></button>
   <input id="deckTitle" aria-label="Nome da apresentação" hidden>
-  <select id="temaSel" aria-label="Estilo da apresentação" hidden><option value="noite">Estilo: Noite</option><option value="ed">Estilo: Editorial</option></select>
+  <select id="temaSel" aria-label="Estilo da apresentação" hidden><option value="noite">Estilo: Noite (escuro)</option><option value="noite-b">Estilo: Noite (branco)</option><option value="ed">Estilo: Editorial</option></select>
   <button id="brandBtn">Marca da loja</button>
   <button id="showBtn" class="pri" hidden>Apresentar</button>
   <div class="menu" id="dlMenu" hidden>
@@ -423,6 +423,7 @@ const ico=(n,c)=>{const P={pin:`<path fill="${c}" d="M12 2a7 7 0 0 0-7 7c0 5.2 7
 function slideHTML(s,b){
  const tema=b.tema||(decks[cur]&&decks[cur].tema)||'noite';
  if(tema==='noite'){b={...b,p:'#f3efe9',s:'#161517',a:'#b08a62',logo:b.logo2||b.logo,logo2:b.logo2||b.logo}}
+ if(tema==='noite-b'){b={...b,p:'#161517',s:'#ffffff',a:'#a87f55',logo2:b.logo}}
  const v=`style="${esc(vars(b))}"`;
 const out=(()=>{switch(s.type){
  case 'sobre':return `<div data-x class="sl nc sobre half" ${v}>${ph(s.img)}${frame(b,NAV.sobre)}<div class="col">${s.subtitulo?`<p class="lab">${esc(s.subtitulo)}</p>`:''}<h1>${esc(s.titulo)}</h1>${s.texto?`<p class="tx">${esc(s.texto)}</p>`:''}</div></div>`;
@@ -437,7 +438,7 @@ const out=(()=>{switch(s.type){
  case 'galeria':{const im=(s.imgs||[]).slice(0,4);return `<div data-x class="sl gal" ${v}><h2>${esc(s.titulo)}</h2>${corner(b)}<div class="grid">${(im.length?im:['','','']).map(x=>ph(x)).join('')}</div></div>`}
  }
  return `<div class="sl" ${v}></div>`;})();
- return tema==='noite'?out.replace('<div data-x class="sl ','<div class="sl tn '):out.replace('<div data-x class="sl ','<div class="sl ');
+ return (tema==='noite'||tema==='noite-b')?out.replace('<div data-x class="sl ','<div class="sl tn '):out.replace('<div data-x class="sl ','<div class="sl ');
 }
 const newSlide=t=>({id:uid(),type:t,...clone(TYPES[t].def)});
 
