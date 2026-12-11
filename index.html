@@ -272,6 +272,7 @@ dialog::backdrop{background:#0008}
   <button class="brandchip" id="goHome" title="Minhas apresentações"><i id="chipLogo"></i><span id="chipName">Slides da loja</span></button>
   <input id="deckTitle" aria-label="Nome da apresentação" hidden>
   <select id="temaSel" aria-label="Estilo da apresentação" hidden><option value="noite">Estilo: Noite (escuro)</option><option value="noite-b">Estilo: Noite (branco)</option><option value="ed">Estilo: Editorial</option></select>
+  <button id="cancelBtn" hidden>Cancelar</button>
   <button id="brandBtn">Marca da loja</button>
   <button id="showBtn" class="pri" hidden>Apresentar</button>
   <div class="menu" id="dlMenu" hidden>
@@ -360,7 +361,7 @@ dialog::backdrop{background:#0008}
 </dialog>
 <dialog id="askDlg">
   <div class="dlg"><h2 id="askT" style="font-size:22px"></h2><p id="askP" class="note"></p>
-  <div class="dlgfoot"><button data-close>Cancelar</button><button class="pri" id="askOk">Excluir</button></div></div>
+  <div class="dlgfoot"><button data-close>Cancelar</button><button class="pri" id="askOk">Confirmar</button></div></div>
 </dialog>
 
 <div id="show" hidden>
@@ -535,7 +536,7 @@ function go(m){
 function syncHeader(){
  const e=mode==='edit';
  $('#deckTitle').hidden=!e;$('#showBtn').hidden=!e;$('#dlMenu').hidden=!e||!downloads;
- $('#temaSel').hidden=!e;
+ $('#temaSel').hidden=!e;$('#cancelBtn').hidden=!e;
  if(e){$('#deckTitle').value=deck().title||'';$('#temaSel').value=deck().tema||'noite'}
  const s=okSrc(brand.logo);
  $('#chipLogo').style.backgroundImage=s?`url(${s})`:'';
@@ -642,6 +643,7 @@ for(const ev of['dragover','dragleave','drop'])$('#panel').addEventListener(ev,e
  const dr=e.target.closest('.drop');if(!dr)return;e.preventDefault();
  dr.classList.toggle('over',ev==='dragover');if(ev==='drop')attach(dr,e.dataTransfer.files);
 });
+$('#cancelBtn').onclick=()=>{const id=cur;if(!id)return;ask(`Cancelar “${decks[id].title||'esta apresentação'}”?`,'A apresentação é descartada e você volta para a lista. Isso não pode ser desfeito.',()=>{clearTimeout(timers[id]);delete decks[id];cur=null;flush(id);go('home');toast('Apresentação cancelada.')})};
 $('#temaSel').addEventListener('change',e=>{deck().tema=e.target.value;saveDeck(cur);renderEditor(false)});
 $('#deckTitle').addEventListener('input',e=>{deck().title=e.target.value;saveDeck(cur)});
 const step=n=>{const d=deck();sel=Math.max(0,Math.min(d.slides.length-1,sel+n));renderEditor()};
