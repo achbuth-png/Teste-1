@@ -196,43 +196,49 @@ dialog::backdrop{background:#0008}
 .fim .ct span{font-size:32px;padding:12px 26px;border-radius:999px;background:var(--a);color:var(--oa);font-weight:600}
 .fim .dot{position:absolute;width:260px;height:260px;border-radius:50%;border:30px solid var(--a);right:-80px;bottom:-80px}
 
-/* ===== padrão Novacasa (minimalista) ===== */
+/* ===== padrão Novacasa (editorial) ===== */
 .nc{background:var(--s);color:var(--ts)}
-.fr-logo{position:absolute;left:120px;top:76px;width:250px;height:30px}
-.fr-logo .lg{width:100%;height:100%;background-position:left center}.fr-logo .lgt{font-size:30px}
-.fr-rule{position:absolute;left:120px;right:120px;top:806px;height:1px;background:var(--ln)}
-.fr-nav{position:absolute;left:120px;top:830px;display:flex;gap:34px;font-weight:700;font-size:14px;line-height:20px}
+.fr-logo{position:absolute;left:100px;top:70px;width:230px;height:28px;z-index:2}
+.fr-logo .lg{width:100%;height:100%;background-position:left center}.fr-logo .lgt{font-size:28px}
+.fr-rule{position:absolute;left:100px;right:100px;top:812px;height:1px;background:var(--ln);z-index:2}
+.fr-nav{position:absolute;left:100px;top:832px;display:flex;gap:32px;font-weight:700;font-size:13px;line-height:20px;z-index:2}
 .fr-nav span{color:var(--a)}.fr-nav span.on{color:var(--ts)}
-.fr-tag{position:absolute;right:120px;top:830px;font-weight:700;font-size:14px;line-height:20px;color:var(--a)}
+.fr-tag{position:absolute;right:100px;top:832px;font-weight:700;font-size:13px;line-height:20px;color:var(--a);z-index:2}
+.half .fr-rule{right:900px}.half .fr-tag{display:none}
+.dark .fr-rule{background:rgba(255,255,255,.35)}.dark .fr-nav span,.dark .fr-tag{color:rgba(255,255,255,.6)}.dark .fr-nav span.on{color:#fff}
 .arr{position:relative;background:var(--ts);flex:none}
 .arr::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:var(--h) solid var(--ts);border-top:var(--w) solid transparent;border-bottom:var(--w) solid transparent}
-.nc h1{font-weight:900;margin:0;line-height:1.05}
-.nc .col{position:absolute;left:120px;top:0;bottom:94px;display:flex;flex-direction:column;justify-content:center}
-.nc .lab{font-size:15px;font-weight:700;color:var(--a);margin-bottom:22px}
-.sobre .col{width:640px}
-.sobre h1{font-size:66px}
-.sobre .tx{font-size:19px;line-height:1.8;margin:30px 0 40px;color:var(--mu);white-space:pre-line}
-.sobre .ph{position:absolute;left:880px;top:150px;width:600px;height:610px}
-.cli .col{width:900px}
-.cli h1{font-size:96px;margin-bottom:36px}
-.cli .tx{font-size:22px;line-height:1.6;margin-top:30px;width:640px;color:var(--mu)}
-.cli .tx b{font-weight:700;color:var(--ts)}
-.cli .ph{position:absolute;right:120px;top:560px;width:140px;height:210px;background-size:contain}
-.sec .col{width:1200px}
-.sec h1{font-size:88px;margin-bottom:36px}
-.brf h1{position:absolute;left:120px;top:190px;font-size:60px}
-.brf ul{position:absolute;left:120px;right:120px;top:300px;margin:0;padding:0;list-style:none}
-.brf li{font-size:26px;line-height:1.4;padding:20px 0;border-bottom:1px solid var(--ln)}
+.nc h1{font-weight:900;margin:0;line-height:.95;letter-spacing:-2px}
+.nc .lab{font-size:14px;font-weight:700;color:var(--a);margin:0 0 20px}
+.sobre .ph{position:absolute;left:800px;top:0;width:800px;height:900px}
+.sobre .col{position:absolute;left:100px;top:170px;width:600px}
+.sobre h1{font-size:92px}
+.sobre .tx{font-size:18px;line-height:1.8;color:var(--mu);margin-top:44px;width:470px;white-space:pre-line}
+.cli .ph{position:absolute;right:100px;top:60px;width:110px;height:165px;background-size:contain}
+.cli h1{position:absolute;left:92px;right:100px;bottom:250px;font-size:168px}
+.cli .lab{position:absolute;left:100px;top:300px}
+.cli .tx{position:absolute;left:1030px;top:690px;width:470px;font-size:19px;line-height:1.6;color:var(--mu)}
+.cli .tx b{color:var(--ts);font-weight:700}
+.cli .arr{position:absolute;left:100px;top:705px}
+.sec h1{position:absolute;left:92px;right:100px;bottom:200px;font-size:176px}
+.sec .lab{position:absolute;left:100px;top:300px}
+.sec.cov{background:#111}
+.sec.cov .ph{position:absolute;inset:0}
+.sec.cov .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.7) 100%)}
+.sec.cov h1{color:#fff}.sec.cov .lab{color:rgba(255,255,255,.75)}
+.brf h1{position:absolute;left:92px;top:170px;width:560px;font-size:96px}
+.brf ul{position:absolute;left:800px;right:100px;top:170px;margin:0;padding:0;list-style:none;border-top:1px solid var(--ts)}
+.brf li{font-size:23px;line-height:1.4;padding:22px 0;border-bottom:1px solid var(--ln)}
 .ft .ph{position:absolute;inset:0}
-.ft .fl{position:absolute;width:230px;height:28px}
+.ft .fl{position:absolute;width:220px;height:26px}
 .ft .fl .lg{width:100%;height:100%}
 .ft .tl{left:56px;top:52px}.ft .tr{right:56px;top:52px}.ft .br{right:56px;bottom:52px}.ft .bl{left:56px;bottom:52px}
 .ft .tl .lg,.ft .bl .lg{background-position:left center}
-.obg .col{right:120px}
-.obg h1{font-size:120px}
-.obg .cts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 80px;margin-top:56px;padding-top:40px;border-top:1px solid var(--ln);font-size:20px;line-height:1.45;color:var(--mu)}
-.obg .cts div{display:flex;gap:16px;align-items:flex-start}
-.obg svg{width:22px;height:22px;flex:none;margin-top:3px}
+.ft .cap{position:absolute;left:56px;bottom:52px;background:#fff;color:#111;font-size:17px;font-weight:700;padding:10px 18px}
+.obg h1{position:absolute;left:88px;right:100px;top:200px;font-size:230px}
+.obg .cts{position:absolute;left:100px;right:100px;top:560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;border-top:1px solid var(--ts);padding-top:26px}
+.obg .cts p{margin:0;font-size:18px;line-height:1.5;color:var(--mu)}
+.obg .cts b{display:block;font-size:13px;color:var(--ts);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -318,7 +324,7 @@ dialog::backdrop{background:#0008}
 <dialog id="ambDlg">
   <form class="dlg" id="ambForm">
     <div class="dlgtop"><h2>Adicionar ambiente</h2><button type="button" class="ghost" data-close>Fechar</button></div>
-    <p class="note" style="margin-top:0">Cria o slide de abertura do ambiente e um slide para cada foto.</p>
+    <p class="note" style="margin-top:0">Cria a abertura do ambiente, com a primeira foto de capa, e um slide para cada foto.</p>
     <label for="ambNome">Nome do ambiente</label><input id="ambNome" required placeholder="Ex.: Cozinha">
     <label>Fotos do ambiente</label>
     <div class="drop" id="ambDrop"><div><b id="ambCount">Escolher fotos</b><small>Selecione todas de uma vez. A ordem segue o nome dos arquivos.</small></div><input type="file" accept="image/*" multiple id="ambFiles" aria-label="Fotos do ambiente"></div>
@@ -355,8 +361,8 @@ const TYPES={
  sobre:{n:'Sobre a loja',d:'Apresentação da Novacasa com texto e foto',f:[['titulo','Título'],['subtitulo','Subtítulo'],['texto','Texto','area'],['img','Foto','img']],def:{titulo:'SOBRE A NOVACASA',subtitulo:'AGILIDADE E EFICIÊNCIA EM TODAS AS ETAPAS',texto:'Há 28 anos no mercado, nossa loja está localizada em Lajeado (RS), onde atendemos clientes de todo sul do Brasil. Entregando qualidade, modernidade e personalização por meio dos móveis Boa Vista Planejados. A fábrica gaúcha é destaque por oferecer produtos diferenciados e planejados 100% editáveis com 10 anos de garantia.',img:TEAM_IMG}},
  capa:{n:'Cliente',d:'Nome do cliente com mensagem de boas-vindas',f:[['titulo','Nome do cliente'],['texto','Texto','area'],['destaque','Frase em negrito'],['img','Imagem à direita (opcional)','img']],def:{titulo:'Nome do cliente',texto:'São 28 anos de história, confiança e qualidade entregues em móveis planejados.',destaque:'Venha realizar seus sonhos com a gente!',img:SIGN_IMG}},
  texto:{n:'Briefing',d:'Lista com as necessidades do cliente',f:[['titulo','Título'],['texto','Itens (um por linha)','area']],def:{titulo:'Briefing',texto:'Cozinha integrada à sala, com ilha\nDormitórios com bastante espaço para guardar\nTons claros combinados com madeira'}},
- secao:{n:'Ambiente',d:'Abertura de cada ambiente, com o nome e a seta',f:[['titulo','Nome do ambiente']],def:{titulo:'Banho suíte'}},
- foto:{n:'Foto do projeto',d:'Imagem do projeto ocupando o slide, com a logo no canto',f:[['img','Foto','img'],['logoPos','Posição da logo','sel',[['tl','Superior esquerda'],['tr','Superior direita'],['br','Inferior direita'],['bl','Inferior esquerda'],['no','Sem logo']]],['logoCor','Cor da logo','sel',[['esc','Escura'],['cla','Clara (para fotos escuras)']]]],def:{logoPos:'tl',logoCor:'esc'}},
+ secao:{n:'Ambiente',d:'Abertura de cada ambiente, com o nome e a seta',f:[['titulo','Nome do ambiente'],['img','Foto de capa (opcional)','img']],def:{titulo:'Banho suíte'}},
+ foto:{n:'Foto do projeto',d:'Imagem do projeto ocupando o slide, com a logo no canto',f:[['img','Foto','img'],['logoPos','Posição da logo','sel',[['tl','Superior esquerda'],['tr','Superior direita'],['br','Inferior direita'],['bl','Inferior esquerda'],['no','Sem logo']]],['legenda','Legenda (opcional)'],['logoCor','Cor da logo','sel',[['esc','Escura'],['cla','Clara (para fotos escuras)']]]],def:{logoPos:'tl',logoCor:'esc'}},
  final:{n:'Obrigado',d:'Encerramento com endereço, horário e contatos',f:[['titulo','Título'],['contatos','Mostrar contatos da marca','check']],def:{titulo:'OBRIGADO!',contatos:true}},
  produto:{n:'Produto',hide:1,d:'Foto do produto com nome, descrição e preço',f:[['img','Foto do produto','img'],['fit','Ajuste da foto','fit'],['nome','Nome do produto'],['descricao','Descrição','area'],['preco','Preço'],['precoAntigo','Preço antigo (opcional)']],def:{nome:'Vestido midi de linho',descricao:'Tecido leve, ideal para o calor. Do P ao GG.',preco:'R$ 189,90',precoAntigo:'R$ 239,90',fit:'cover'}},
  promo:{n:'Promoção',hide:1,d:'Destaque grande de desconto, com foto opcional',f:[['destaque','Destaque'],['titulo','Título'],['texto','Texto','area'],['validade','Validade'],['img','Foto (opcional)','img']],def:{destaque:'30% OFF',titulo:'Em peças selecionadas',texto:'Aproveite enquanto durarem os estoques.',validade:'Até domingo'}},
@@ -380,9 +386,9 @@ const corner=(b,dark)=>`<div class="corner">${logo(b,dark)}</div>`;
 
 
 const NAV={sobre:1,capa:0,texto:2,secao:3};
-function frame(b,act){
+function frame(b,act,o={}){
  const it=String(b.menu||'').split(',').map(t=>t.trim()).filter(Boolean);
- return `<div class="fr-logo">${logo(b)}</div><div class="fr-rule"></div><div class="fr-nav">${it.map((t,i)=>`<span class="${i===act?'on':''}">${esc(t)}</span>`).join('')}</div><div class="fr-tag">${esc(b.tagline)}</div>`;
+ return `<div class="fr-logo">${logo(b,o.dark)}</div><div class="fr-rule"></div><div class="fr-nav">${it.map((t,i)=>`<span class="${i===act?'on':''}">${esc(t)}</span>`).join('')}</div><div class="fr-tag">${esc(b.tagline)}</div>`;
 }
 const arrow=(w,t,st='')=>`<div class="arr" style="width:${w}px;height:${t}px;--h:${Math.max(10,t*3.4)}px;--w:${Math.max(5,t*1.7)}px;${st}"></div>`;
 const tsOf=b=>ratio(b.p,b.s)>=3?b.p:on(b.s);
@@ -394,13 +400,13 @@ const ico=(n,c)=>{const P={pin:`<path fill="${c}" d="M12 2a7 7 0 0 0-7 7c0 5.2 7
 function slideHTML(s,b){
  const v=`style="${esc(vars(b))}"`;
  switch(s.type){
- case 'sobre':return `<div class="sl nc sobre" ${v}>${frame(b,NAV.sobre)}<div class="col">${s.subtitulo?`<p class="lab">${esc(s.subtitulo)}</p>`:''}<h1>${esc(s.titulo)}</h1>${s.texto?`<p class="tx">${esc(s.texto)}</p>`:''}${arrow(120,2)}</div>${ph(s.img)}</div>`;
- case 'capa':{const tx=s.texto!=null?s.texto:(s.subtitulo||'');return `<div class="sl nc cli" ${v}>${frame(b,NAV.capa)}<div class="col"><h1>${esc(s.titulo)}</h1>${arrow(200,2)}${tx||s.destaque?`<p class="tx">${esc(tx)}${s.destaque?` <b>${esc(s.destaque)}</b>`:''}</p>`:''}</div>${okSrc(s.img)?ph(s.img):''}</div>`}
- case 'texto':return `<div class="sl nc brf" ${v}>${frame(b,NAV.texto)}<h1>${esc(s.titulo)}</h1><ul>${String(s.texto||'').split('\n').map(t=>t.trim()).filter(Boolean).slice(0,6).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
- case 'secao':return `<div class="sl nc sec" ${v}>${frame(b,NAV.secao)}<div class="col"><h1>${esc(s.titulo)}</h1>${arrow(200,2)}</div></div>`;
- case 'foto':{const pos=s.logoPos||'tl';return `<div class="sl ft" ${v}>${ph(s.img)}${pos==='no'?'':`<div class="fl ${esc(pos)}">${logo(b,s.logoCor==='cla')}</div>`}</div>`}
- case 'final':{const c=b.a,row=(i,t)=>t?`<div>${ico(i,c)}<span>${t}</span></div>`:'';
-  return `<div class="sl nc obg" ${v}>${frame(b,-1)}<div class="col"><h1>${esc(s.titulo)}</h1>${s.contatos?`<div class="cts">${row('pin',[b.end,b.cidade].filter(Boolean).map(esc).join('<br>'))}${row('mail',esc(b.email))}${row('clock',esc(b.horario))}${row('wa',esc(b.whats))}</div>`:''}</div></div>`}
+ case 'sobre':return `<div class="sl nc sobre half" ${v}>${ph(s.img)}${frame(b,NAV.sobre)}<div class="col">${s.subtitulo?`<p class="lab">${esc(s.subtitulo)}</p>`:''}<h1>${esc(s.titulo)}</h1>${s.texto?`<p class="tx">${esc(s.texto)}</p>`:''}</div></div>`;
+ case 'capa':{const tx=s.texto!=null?s.texto:(s.subtitulo||'');return `<div class="sl nc cli" ${v}>${frame(b,NAV.capa)}${okSrc(s.img)?ph(s.img):''}<p class="lab">${esc(b.tagline)}</p><h1>${esc(s.titulo)}</h1>${arrow(260,2)}${tx||s.destaque?`<p class="tx">${esc(tx)}${s.destaque?` <b>${esc(s.destaque)}</b>`:''}</p>`:''}</div>`}
+ case 'texto':return `<div class="sl nc brf" ${v}>${frame(b,NAV.texto)}<h1>${esc(s.titulo)}</h1><ul>${String(s.texto||'').split('\n').map(t=>t.trim()).filter(Boolean).slice(0,7).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`;
+ case 'secao':{const im=okSrc(s.img);return `<div class="sl nc sec ${im?'cov dark':''}" ${v}>${im?ph(im)+'<div class="shade"></div>':''}${frame(b,NAV.secao,{dark:!!im})}<p class="lab">Ambiente</p><h1>${esc(s.titulo)}</h1></div>`}
+ case 'foto':{const pos=s.logoPos||'tl';return `<div class="sl ft" ${v}>${ph(s.img)}${pos==='no'?'':`<div class="fl ${esc(pos)}">${logo(b,s.logoCor==='cla')}</div>`}${s.legenda&&pos!=='bl'?`<p class="cap">${esc(s.legenda)}</p>`:''}</div>`}
+ case 'final':{const col=(l,t)=>t?`<p><b>${l}</b>${t}</p>`:'';
+  return `<div class="sl nc obg" ${v}>${frame(b,-1)}<h1>${esc(s.titulo)}</h1>${s.contatos?`<div class="cts">${col('Endereço',[b.end,b.cidade].filter(Boolean).map(esc).join('<br>'))}${col('Horário',esc(b.horario).replace(' | ','<br>'))}${col('E-mail',esc(b.email))}${col('WhatsApp',esc(b.whats))}</div>`:''}</div>`}
  case 'produto':return `<div class="sl prod" ${v}>${ph(s.img,s.fit==='contain'?'contain':'')}${corner(b)}<div class="box"><h2>${esc(s.nome)}</h2>${s.descricao?`<p class="desc">${esc(s.descricao)}</p>`:''}<div>${s.precoAntigo?`<p class="old">${esc(s.precoAntigo)}</p>`:''}</div>${s.preco?`<p class="price">${esc(s.preco)}</p>`:''}</div></div>`;
  case 'promo':{const im=okSrc(s.img);return `<div class="sl promo ${im?'':'noimg'}" ${v}>${corner(b)}<div class="box"><p class="big">${esc(s.destaque)}</p><h2>${esc(s.titulo)}</h2>${s.texto?`<p class="txt">${esc(s.texto)}</p>`:''}${s.validade?`<p class="val">${esc(s.validade)}</p>`:''}</div>${im?ph(im):''}</div>`}
  case 'galeria':{const im=(s.imgs||[]).slice(0,4);return `<div class="sl gal" ${v}><h2>${esc(s.titulo)}</h2>${corner(b)}<div class="grid">${(im.length?im:['','','']).map(x=>ph(x)).join('')}</div></div>`}
@@ -618,7 +624,7 @@ $('#ambForm').addEventListener('submit',async e=>{
  const srcs=fs.length?await storeMany(fs):[];
  const d=decks[id];if(!d)return;
  const at=id===cur?sel+1:d.slides.length;
- d.slides.splice(at,0,{...newSlide('secao'),titulo:nome},...srcs.map(src=>({...newSlide('foto'),img:src})));
+ d.slides.splice(at,0,{...newSlide('secao'),titulo:nome,img:srcs[0]||''},...srcs.map(src=>({...newSlide('foto'),img:src})));
  if(id===cur){sel=at;renderEditor()}saveDeck(id);toast(`Ambiente “${nome}” adicionado com ${srcs.length} fotos.`);
 });
 /* ---------- modelos ---------- */
