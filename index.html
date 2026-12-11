@@ -267,7 +267,7 @@ dialog::backdrop{background:#0008}
 <header>
   <button class="brandchip" id="goHome" title="Minhas apresentações"><i id="chipLogo"></i><span id="chipName">Slides da loja</span></button>
   <input id="deckTitle" aria-label="Nome da apresentação" hidden>
-  <select id="temaSel" aria-label="Estilo da apresentação" hidden><option value="ed">Estilo: Editorial</option><option value="noite">Estilo: Noite</option></select>
+  <select id="temaSel" aria-label="Estilo da apresentação" hidden><option value="noite">Estilo: Noite</option><option value="ed">Estilo: Editorial</option></select>
   <button id="brandBtn">Marca da loja</button>
   <button id="showBtn" class="pri" hidden>Apresentar</button>
   <div class="menu" id="dlMenu" hidden>
@@ -421,7 +421,7 @@ const ico=(n,c)=>{const P={pin:`<path fill="${c}" d="M12 2a7 7 0 0 0-7 7c0 5.2 7
  wa:`<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="${c}" stroke-width="1.8"/><path fill="${c}" d="M9.1 7.6c.3-.4.8-.4 1 .1l.7 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.6.7c.5.2.5.7.1 1-1 .9-2.5 1-4-.1-1.4-.9-2.6-2.1-3.5-3.5-1-1.5-.9-2.9.7-3.2z"/>`};
  return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">${P[n]}</svg>`};
 function slideHTML(s,b){
- const tema=b.tema||(decks[cur]&&decks[cur].tema)||'ed';
+ const tema=b.tema||(decks[cur]&&decks[cur].tema)||'noite';
  if(tema==='noite'){b={...b,p:'#f3efe9',s:'#161517',a:'#b08a62',logo:b.logo2||b.logo,logo2:b.logo2||b.logo}}
  const v=`style="${esc(vars(b))}"`;
 const out=(()=>{switch(s.type){
@@ -530,7 +530,7 @@ function syncHeader(){
  const e=mode==='edit';
  $('#deckTitle').hidden=!e;$('#showBtn').hidden=!e;$('#dlMenu').hidden=!e||!downloads;
  $('#temaSel').hidden=!e;
- if(e){$('#deckTitle').value=deck().title||'';$('#temaSel').value=deck().tema||'ed'}
+ if(e){$('#deckTitle').value=deck().title||'';$('#temaSel').value=deck().tema||'noite'}
  const s=okSrc(brand.logo);
  $('#chipLogo').style.backgroundImage=s?`url(${s})`:'';
  $('#chipLogo').style.backgroundColor=s?'transparent':brand.p;
@@ -543,14 +543,14 @@ $('#goHome').onclick=()=>{if(mode!=='loading')go('home')};
 function renderHome(){
  const list=Object.values(decks).sort((a,b)=>(b.updated||0)-(a.updated||0));
  $('#decks').innerHTML=`<button class="newdk" id="newDeck">+ Nova apresentação</button>`+list.map(d=>`
-  <div class="dk" data-id="${esc(d.id)}"><div class="fit" data-open>${d.slides&&d.slides[0]?slideHTML(d.slides[0],{...brand,tema:d.tema||'ed'}):''}</div>
+  <div class="dk" data-id="${esc(d.id)}"><div class="fit" data-open>${d.slides&&d.slides[0]?slideHTML(d.slides[0],{...brand,tema:d.tema||'noite'}):''}</div>
   <div class="meta"><b>${esc(d.title||'Sem título')}</b><span>${(d.slides||[]).length} slides · ${d.updated?new Date(d.updated).toLocaleDateString('pt-BR'):''}</span></div>
   <div class="acts"><button class="pri" data-open>Abrir</button><button data-dup>Duplicar</button><button class="ghost" data-del>Excluir</button></div></div>`).join('')
   +(list.length?'':`<p class="empty">Nenhuma apresentação ainda. Comece uma nova: ela já vem com capa, produto, promoção e encerramento.</p>`);
  watchFits($('#decks'));
 }
 $('#decks').addEventListener('click',e=>{
- if(e.target.closest('#newDeck')){const id=uid();decks[id]={id,title:'Nova apresentação',updated:Date.now(),slides:['sobre','capa','secao','foto','final'].map(newSlide)};cur=id;sel=0;saveDeck(id);go('edit');return}
+ if(e.target.closest('#newDeck')){const id=uid();decks[id]={id,title:'Nova apresentação',updated:Date.now(),tema:'noite',slides:['sobre','capa','secao','foto','final'].map(newSlide)};cur=id;sel=0;saveDeck(id);go('edit');return}
  const card=e.target.closest('.dk');if(!card)return;const id=card.dataset.id;
  if(e.target.closest('[data-open]')){cur=id;sel=0;go('edit')}
  else if(e.target.closest('[data-dup]')){const n=uid();decks[n]={...clone(decks[id]),id:n,title:(decks[id].title||'')+' (cópia)'};decks[n].slides.forEach(s=>s.id=uid());saveDeck(n);renderHome()}
