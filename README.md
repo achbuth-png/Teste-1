@@ -3,7 +3,7 @@
 App de uma página para montar apresentações de slides com a identidade da loja.
 
 - **Marca da loja:** nome, logo (e versão clara), cores principal/fundo/destaque, fonte e contatos.
-- **Modelos no padrão Novacasa** (fundo branco, Raleway Black, menu no rodapé): Sobre a loja, Cliente, Briefing, Ambiente, Foto do projeto e Obrigado.
+- **Modelos no padrão Novacasa** (minimalista: fundo branco, Raleway, logo no topo, menu discreto no rodapé): Sobre a loja, Cliente, Briefing, Ambiente, Foto do projeto e Obrigado.
 - **Fotos:** anexe por clique ou arrastando; "+ Ambiente com fotos" cria o slide de abertura do ambiente e um slide por foto.
 - **Apresentar** em tela cheia (setas do teclado) e **baixar** em PDF, PowerPoint (.pptx) ou PNG.
 
